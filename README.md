@@ -5,7 +5,9 @@ A personal assistant for macOS, run from Telegram and built on Claude Code with 
 ## What it does
 
 - Texts you when Claude Code stops or needs attention
-- Takes voice or text questions about a project folder, and replies aloud
+- Holds a conversation by voice or text, including questions about a project folder, and replies aloud
+- Remembers facts about you and your recent conversation, across restarts
+- Sets one-time reminders
 - Edits files only after you confirm
 - Keeps a task list and sends a daily briefing
 - Watches websites and reports outages and recovery
@@ -35,15 +37,21 @@ Running `setup.mjs` again overwrites `.env`, so back up your extra settings firs
 
 | Say or type | Result |
 |---|---|
-| Any question | Answered without editing files |
+| Any question or chat | Answered without editing files |
 | `Change ...` then `yes` | Edits files in the project |
 | `Status` | Whether a task is running |
-| `New task` | Starts a fresh conversation |
+| `New conversation` | Clears the recent chat, keeps remembered facts |
 | `Add task ...`, `My tasks`, `Done one` | Manages the task list |
 | `Check my website` | Checks the sites in `SITES` |
+| `Remember that ...` | Saves a fact |
+| `Show memory`, `Forget two`, `Forget everything` | Manages saved facts |
+| `Remind me to ... at 5 pm`, `in 10 minutes`, `tomorrow at 9` | Sets a reminder |
+| `My reminders`, `Cancel reminder one` | Manages reminders |
 
 ## Safety and privacy
 
+- Facts and the last 8 exchanges are stored unencrypted in `~/.jarvis/memory.json` and sent to Claude with your messages. Do not tell Alfred passwords or keys; the filter for these is basic
+- Alfred may save a fact on his own and says so. He skips this when the reply needed to open files
 - Accepts commands only from the configured private chat and ignores forwarded messages
 - Claude Code runs in restricted mode, without shell commands
 - Turn on Telegram two-step verification
@@ -51,6 +59,7 @@ Running `setup.mjs` again overwrites `.env`, so back up your extra settings firs
 
 ## Known limitations
 
+- Reminders are one-time, and ring only while the Mac is awake and Alfred is running
 - The Mac must be on, awake and online
 - Optional calls use CallMeBot (free for personal use) and have not worked reliably: they disconnected on answer in testing
 - Website checks cover only whether the address responds

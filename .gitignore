@@ -5,3 +5,6 @@ tasks.json
 tts/
 node_modules/
 .DS_Store
+memory.json
+memory.json.tmp
+reminders.json
