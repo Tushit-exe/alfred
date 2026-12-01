@@ -8,7 +8,9 @@ A personal assistant for macOS, run from Telegram and built on Claude Code with 
 - Holds a conversation by voice or text, including questions about a project folder, and replies aloud
 - Remembers facts about you and your recent conversation, across restarts
 - Sets one-time reminders
-- Edits files only after you confirm
+- Searches the web on request
+- Switches between project folders you have approved
+- Edits files only after you tap Confirm or reply yes
 - Keeps a task list and sends a daily briefing
 - Watches websites and reports outages and recovery
 
@@ -38,7 +40,9 @@ Running `setup.mjs` again overwrites `.env`, so back up your extra settings firs
 | Say or type | Result |
 |---|---|
 | Any question or chat | Answered without editing files |
-| `Change ...` then `yes` | Edits files in the project |
+| `Change ...` then Confirm | Edits files in the current project |
+| `Search ...` or `Look up ...` | Answers from a web search |
+| `Projects`, `Switch to <name>` | Lists or changes the project folder |
 | `Status` | Whether a task is running |
 | `New conversation` | Clears the recent chat, keeps remembered facts |
 | `Add task ...`, `My tasks`, `Done one` | Manages the task list |
@@ -50,6 +54,8 @@ Running `setup.mjs` again overwrites `.env`, so back up your extra settings firs
 
 ## Safety and privacy
 
+- Web search runs separately, without file tools, saved facts, tasks or chat history, and its answers are not fed into later conversations
+- Alfred can switch only to the folder given at start and those in `PROJECTS`
 - Facts and the last 8 exchanges are stored unencrypted in `~/.jarvis/memory.json` and sent to Claude with your messages. Do not tell Alfred passwords or keys; the filter for these is basic
 - Alfred may save a fact on his own and says so. He skips this when the reply needed to open files
 - Accepts commands only from the configured private chat and ignores forwarded messages
